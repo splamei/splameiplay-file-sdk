@@ -28,6 +28,6 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://veemo.uk/splameiplay"
-Documentation = "https://github.com/splameiplay/splameiplay-file-sdk"
+Documentation = "https://github.com/splameiplay/splameiplay-file-sdk/tree/main/docs"
 Repository = "https://github.com/splameiplay/splameiplay-file-sdk"
 Issues = "https://github.com/splameiplay/splameiplay-file-sdk/issues"
