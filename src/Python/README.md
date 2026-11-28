@@ -2,10 +2,9 @@
 	<span align="center">SplameiPlay File SDK (Python)
 </h1>
 <p align="center">
-	<img src="https://img.shields.io/github/check-runs/splameiplay/splameiplay-file-sdk/main">
-	<img src="https://img.shields.io/github/issues/splameiplay/splameiplay-file-sdk">
-	<img src="https://img.shields.io/github/license/splameiplay/splameiplay-file-sdk">
-	<img src="https://img.shields.io/github/repo-size/splameiplay/splameiplay-file-sdk">
+	<img src="https://img.shields.io/pypi/v/splameiplay-file-sdk">
+	<img src="https://img.shields.io/pypi/pyversions/splameiplay-file-sdk">
+	<img src="https://img.shields.io/pypi/l/splameiplay-file-sdk">
 </p>
 <p align="center">
 	The official SDK for Python to easily read and write SplameiPlay files within your app
