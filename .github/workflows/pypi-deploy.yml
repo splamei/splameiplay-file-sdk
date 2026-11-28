@@ -1,0 +1,79 @@
+name: Publish Python package
+
+on: push
+
+jobs:
+  build:
+    name: Build Python package
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install pypa/build
+        run: >-
+          python3 -m
+          pip install
+          build
+          --user
+      - name: Build wheel and source
+        run: |
+          cd ./src/Python/
+          python3 -m build
+      - name: Store the distribution packages
+        uses: actions/upload-artifact@v5
+        with:
+          name: python-package-distributions
+          path: src/Python/dist/
+
+#  publish-to-pypi:
+#    name: Publish to PyPi
+#    if: startsWith(github.ref, 'refs/tags/')
+#    needs:
+#      - build
+#    runs-on: ubuntu-latest
+
+#    environment:
+#      name: pypi
+#      url: https://pypi.org/p/splameiplay-file-sdk
+
+#    permissions:
+#      id-token: write
+    
+#    steps:
+#      - name: Download dists
+#        uses: actions/download-artifact@v6
+#        with:
+#          name: python-package-distributions
+#          path: dist/
+#      - name: Publish to PyPi
+#        uses: pypa/gh-action-pypi-publish@release/v1
+
+  publish-to-testpypi:
+    name: Publish to TestPyPi
+    needs:
+      - build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/splameiplay-file-sdk
+
+    permissions:
+      id-token: write
+    
+    steps:
+      - name: Download dists
+        uses: actions/download-artifact@v6
+        with:
+          name: python-package-distributions
+          path: dist/
+      - name: Publish to PyPi
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
