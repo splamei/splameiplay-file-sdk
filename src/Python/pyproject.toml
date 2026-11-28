@@ -20,14 +20,14 @@ maintainers = [
     { name = "Splamei", email = "social@veemo.uk" }
 ]
 
-keywords = ["splameiplay"]
+keywords = ["splameiplay", "splameiplay-sdk"]
 
 dependencies = [
     # "requests>=2.28.0",
 ]
 
 [project.urls]
-Homepage = "https://veemo.uk"
-Documentation = "https://docs.veemo.uk"
-Repository = "https://veemo.uk"
-Issues = "https://veemo.uk"
+Homepage = "https://veemo.uk/splameiplay"
+Documentation = "https://github.com/splameiplay/splameiplay-file-sdk"
+Repository = "https://github.com/splameiplay/splameiplay-file-sdk"
+Issues = "https://github.com/splameiplay/splameiplay-file-sdk/issues"
