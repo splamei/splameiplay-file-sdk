@@ -1,7 +1,10 @@
 name: Publish Python package
 run-name: ${{ github.workflow }} -triggered by- ${{ github.actor }} -via- ${{ github.event_name }} ${{ github.sha }}
 
-on: push
+on:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -35,38 +38,16 @@ jobs:
           name: python-package-distributions
           path: src/Python/dist/
 
-#  publish-to-pypi:
-#    name: Publish to PyPi
-#    if: startsWith(github.ref, 'refs/tags/')
-#    needs:
-#      - build
-#    runs-on: ubuntu-latest
-
-#    environment:
-#      name: pypi
-#      url: https://pypi.org/p/splameiplay-file-sdk
-
-#    permissions:
-#      id-token: write
-    
-#    steps:
-#      - name: Download dists
-#        uses: actions/download-artifact@v6
-#        with:
-#          name: python-package-distributions
-#          path: dist/
-#      - name: Publish to PyPi
-#        uses: pypa/gh-action-pypi-publish@release/v1
-
-  publish-to-testpypi:
-    name: Publish to TestPyPi
+  publish-to-pypi:
+    name: Publish to PyPi
+    if: startsWith(github.ref, 'refs/tags/')
     needs:
       - build
     runs-on: ubuntu-latest
 
     environment:
-      name: testpypi
-      url: https://test.pypi.org/p/splameiplay-file-sdk
+      name: pypi
+      url: https://pypi.org/p/splameiplay-file-sdk
 
     permissions:
       id-token: write
@@ -79,5 +60,27 @@ jobs:
           path: dist/
       - name: Publish to PyPi
         uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          repository-url: https://test.pypi.org/legacy/
+
+#  publish-to-testpypi:
+#    name: Publish to TestPyPi
+#    needs:
+#      - build
+#    runs-on: ubuntu-latest
+
+#    environment:
+#      name: testpypi
+#      url: https://test.pypi.org/p/splameiplay-file-sdk
+
+#    permissions:
+#      id-token: write
+    
+#    steps:
+#      - name: Download dists
+#        uses: actions/download-artifact@v6
+#        with:
+#          name: python-package-distributions
+#          path: dist/
+#      - name: Publish to PyPi
+#        uses: pypa/gh-action-pypi-publish@release/v1
+#        with:
+#          repository-url: https://test.pypi.org/legacy/
