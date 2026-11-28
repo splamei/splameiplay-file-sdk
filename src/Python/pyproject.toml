@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "SplameiPlay_File_SDK"
+name = "splameiplay-file-sdk"
 version = "1.0.0.0"
 description = "SplameiPlay File SDK (Python)"
 readme = "README.md"
