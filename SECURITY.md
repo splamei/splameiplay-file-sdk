@@ -32,7 +32,7 @@ This is a list of all the versions of the language(s) and platform pairs that is
 |--------|--------------|-----------------|
 |C#      |.NET Framework|4.7              |
 |        |.NET Core     |10.0             |
-|Python  |Python        |3.13             |
+|Python  |Python        |3.8, 3.12, 3.13  |
 
 ### Supported systems
 
