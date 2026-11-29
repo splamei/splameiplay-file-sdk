@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools >= 77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -20,10 +20,21 @@ maintainers = [
     { name = "Splamei", email = "social@veemo.uk" }
 ]
 
-keywords = ["splameiplay", "splameiplay-sdk"]
+keywords = ["splameiplay", "splameiplay-sdk", "splameiplay-files"]
 
 dependencies = [
     # "requests>=2.28.0",
+]
+
+classifiers = [
+  "Development Status :: 4 - Beta",
+
+  "Intended Audience :: Developers",
+  "Topic :: Software Development :: Utilities",
+
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
 ]
 
 [project.urls]
